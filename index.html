@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#d7d7d7" />
+  <title>MacPaint Web</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="mac-screen" aria-label="MacPaint-inspired drawing application">
+    <header class="menu-bar" role="menubar" aria-label="Application menu">
+      <div class="menu-wrap apple-menu">
+        <button class="menu-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Apple menu">◆</button>
+        <div class="menu-dropdown" role="menu">
+          <button role="menuitem" data-action="about">About MacPaint Web…</button>
+        </div>
+      </div>
+      <div class="menu-wrap">
+        <button class="menu-trigger" aria-haspopup="true" aria-expanded="false">File</button>
+        <div class="menu-dropdown" role="menu">
+          <button role="menuitem" data-action="new">New <kbd>⌘N</kbd></button>
+          <button role="menuitem" data-action="open">Open… <kbd>⌘O</kbd></button>
+          <span class="menu-separator" aria-hidden="true"></span>
+          <button role="menuitem" data-action="save">Save PNG <kbd>⌘S</kbd></button>
+          <button role="menuitem" data-action="save-project">Save Project…</button>
+        </div>
+      </div>
+      <div class="menu-wrap">
+        <button class="menu-trigger" aria-haspopup="true" aria-expanded="false">Edit</button>
+        <div class="menu-dropdown" role="menu">
+          <button role="menuitem" data-action="undo">Undo <kbd>⌘Z</kbd></button>
+          <button role="menuitem" data-action="redo">Redo <kbd>⇧⌘Z</kbd></button>
+          <span class="menu-separator" aria-hidden="true"></span>
+          <button role="menuitem" data-action="cut">Cut <kbd>⌘X</kbd></button>
+          <button role="menuitem" data-action="copy">Copy <kbd>⌘C</kbd></button>
+          <button role="menuitem" data-action="paste">Paste <kbd>⌘V</kbd></button>
+          <button role="menuitem" data-action="select-all">Select All <kbd>⌘A</kbd></button>
+          <button role="menuitem" data-action="clear-selection">Clear Selection</button>
+        </div>
+      </div>
+      <div class="menu-wrap">
+        <button class="menu-trigger" aria-haspopup="true" aria-expanded="false">Goodies</button>
+        <div class="menu-dropdown" role="menu">
+          <button role="menuitem" data-action="fatbits">FatBits <kbd>⌘F</kbd></button>
+          <button role="menuitem" data-action="invert">Invert</button>
+          <button role="menuitem" data-action="flip-h">Flip Horizontal</button>
+          <button role="menuitem" data-action="flip-v">Flip Vertical</button>
+          <span class="menu-separator" aria-hidden="true"></span>
+          <button role="menuitem" data-action="clear-canvas">Clear Canvas</button>
+        </div>
+      </div>
+      <div class="menu-wrap">
+        <button class="menu-trigger" aria-haspopup="true" aria-expanded="false">Font</button>
+        <div class="menu-dropdown" role="menu" id="font-menu">
+          <button role="menuitemradio" data-font="sans-serif">Chicago</button>
+          <button role="menuitemradio" data-font="serif">New York</button>
+          <button role="menuitemradio" data-font="monospace">Monaco</button>
+          <button role="menuitemradio" data-font="cursive">Venice</button>
+        </div>
+      </div>
+      <div class="menu-wrap">
+        <button class="menu-trigger" aria-haspopup="true" aria-expanded="false">FontSize</button>
+        <div class="menu-dropdown" role="menu" id="size-menu">
+          <button role="menuitemradio" data-size="9">9</button>
+          <button role="menuitemradio" data-size="12">12</button>
+          <button role="menuitemradio" data-size="18">18</button>
+          <button role="menuitemradio" data-size="24">24</button>
+          <button role="menuitemradio" data-size="36">36</button>
+          <button role="menuitemradio" data-size="48">48</button>
+        </div>
+      </div>
+      <div class="menu-wrap">
+        <button class="menu-trigger" aria-haspopup="true" aria-expanded="false">Style</button>
+        <div class="menu-dropdown" role="menu">
+          <button role="menuitemcheckbox" data-style="bold">Bold</button>
+          <button role="menuitemcheckbox" data-style="italic">Italic</button>
+          <button role="menuitemcheckbox" data-style="outline">Outline</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="tool-column" aria-label="Tools and stroke controls">
+        <div class="tool-palette classic-panel" id="tool-palette">
+          <button class="tool-button" data-tool="lasso" title="Lasso selection (L)" aria-label="Lasso selection">
+            <svg viewBox="0 0 24 24"><path d="M4 9c2-6 14-7 16-2 2 5-8 8-14 7-4-1-3-4 1-4 3 0 6 2 7 5 1 2 0 4-2 5"/></svg>
+          </button>
+          <button class="tool-button" data-tool="select" title="Rectangular selection (M)" aria-label="Rectangular selection">
+            <svg viewBox="0 0 24 24"><path d="M4 7V4h4M12 4h4m4 0v4M20 12v4m0 4h-4M12 20H8m-4 0v-4M4 12V8"/></svg>
+          </button>
+          <button class="tool-button" data-tool="hand" title="Hand / pan (H)" aria-label="Hand tool">
+            <svg viewBox="0 0 24 24"><path d="M7 12V7c0-2 2-2 2 0v4-6c0-2 2-2 2 0v6-5c0-2 2-2 2 0v5-3c0-2 2-2 2 0v5l2-2c2-2 4 0 2 2l-5 7H9l-5-6c-1-2 1-3 3-2z"/></svg>
+          </button>
+          <button class="tool-button" data-tool="text" title="Text (T)" aria-label="Text tool">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16M12 5v15M8 20h8M5 5v4M19 5v4"/></svg>
+          </button>
+          <button class="tool-button" data-tool="fill" title="Paint bucket (G)" aria-label="Paint bucket">
+            <svg viewBox="0 0 24 24"><path d="m8 4 8 8-6 6-6-6zM8 4l8 8M15 16h5v4h-5z"/></svg>
+          </button>
+          <button class="tool-button" data-tool="spray" title="Spray can (S)" aria-label="Spray can">
+            <svg viewBox="0 0 24 24"><path d="M10 7h7l2 4v9H8v-9zM12 4h5v3h-5zM4 6h2m-3 4h3m-1 4h2"/></svg>
+          </button>
+          <button class="tool-button" data-tool="brush" title="Brush (B)" aria-label="Brush">
+            <svg viewBox="0 0 24 24"><path d="m16 3 4 4-9 9-4-4zM7 12c-4 2-4 6-3 8 2 1 6 1 8-3"/></svg>
+          </button>
+          <button class="tool-button active" data-tool="pencil" title="Pencil (P)" aria-label="Pencil" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="m5 19 2-6L17 3l4 4-10 10zM7 13l4 4M5 19l4-1"/></svg>
+          </button>
+          <button class="tool-button" data-tool="line" title="Line (I)" aria-label="Line">
+            <svg viewBox="0 0 24 24"><path d="M4 20 20 4"/></svg>
+          </button>
+          <button class="tool-button" data-tool="eraser" title="Eraser (E)" aria-label="Eraser">
+            <svg viewBox="0 0 24 24"><path d="m4 16 9-12 7 6-8 10H7zM9 20h11"/></svg>
+          </button>
+          <button class="tool-button" data-tool="rect" title="Rectangle (R)" aria-label="Rectangle">
+            <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12"/></svg>
+          </button>
+          <button class="tool-button" data-tool="rect-fill" title="Filled rectangle (Shift+R)" aria-label="Filled rectangle">
+            <svg viewBox="0 0 24 24"><rect class="fill-shape" x="4" y="6" width="16" height="12"/></svg>
+          </button>
+          <button class="tool-button" data-tool="roundrect" title="Rounded rectangle (U)" aria-label="Rounded rectangle">
+            <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="4"/></svg>
+          </button>
+          <button class="tool-button" data-tool="roundrect-fill" title="Filled rounded rectangle (Shift+U)" aria-label="Filled rounded rectangle">
+            <svg viewBox="0 0 24 24"><rect class="fill-shape" x="4" y="6" width="16" height="12" rx="4"/></svg>
+          </button>
+          <button class="tool-button" data-tool="ellipse" title="Ellipse (O)" aria-label="Ellipse">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="6"/></svg>
+          </button>
+          <button class="tool-button" data-tool="ellipse-fill" title="Filled ellipse (Shift+O)" aria-label="Filled ellipse">
+            <svg viewBox="0 0 24 24"><ellipse class="fill-shape" cx="12" cy="12" rx="8" ry="6"/></svg>
+          </button>
+        </div>
+
+        <div class="stroke-palette classic-panel" aria-label="Stroke width">
+          <button data-width="1" class="stroke-choice active" title="1 pixel"><span style="height:1px"></span></button>
+          <button data-width="2" class="stroke-choice" title="2 pixels"><span style="height:2px"></span></button>
+          <button data-width="4" class="stroke-choice" title="4 pixels"><span style="height:4px"></span></button>
+          <button data-width="7" class="stroke-choice" title="7 pixels"><span style="height:7px"></span></button>
+          <button data-width="11" class="stroke-choice" title="11 pixels"><span style="height:11px"></span></button>
+        </div>
+      </aside>
+
+      <section class="document-window" aria-label="Painting document">
+        <header class="window-titlebar">
+          <span class="close-box" aria-hidden="true"></span>
+          <span class="title-lines left"></span>
+          <strong id="document-title">untitled</strong>
+          <span class="title-lines right"></span>
+          <button class="zoom-box" id="zoom-box" title="Toggle FatBits" aria-label="Toggle FatBits"></button>
+        </header>
+        <div class="canvas-viewport" id="canvas-viewport">
+          <div class="canvas-stage" id="canvas-stage">
+            <canvas id="paint-canvas" width="576" height="720" aria-label="Black and white drawing canvas"></canvas>
+            <canvas id="overlay-canvas" width="576" height="720" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <footer class="status-bar">
+          <span id="status-tool">Pencil</span>
+          <span id="status-coords">0, 0</span>
+          <span id="status-zoom">100%</span>
+        </footer>
+      </section>
+    </section>
+
+    <section class="pattern-tray" aria-label="Fill patterns">
+      <div class="current-pattern classic-panel" title="Current pattern"><canvas id="current-pattern" width="40" height="40"></canvas></div>
+      <div class="patterns classic-panel" id="patterns"></div>
+    </section>
+  </main>
+
+  <input type="file" id="file-input" accept="image/*,.mpw.json,application/json" hidden />
+
+  <dialog id="text-dialog" class="classic-dialog">
+    <form method="dialog" id="text-form">
+      <h2>Place Text</h2>
+      <label for="text-value">Text</label>
+      <textarea id="text-value" rows="4" autofocus></textarea>
+      <div class="dialog-actions">
+        <button value="cancel">Cancel</button>
+        <button value="default" id="text-ok">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="about-dialog" class="classic-dialog about-dialog">
+    <form method="dialog">
+      <div class="about-icon" aria-hidden="true">MP</div>
+      <h2>MacPaint Web</h2>
+      <p>A browser-based, one-bit paint program inspired by the original Macintosh drawing experience.</p>
+      <p class="small">Unofficial project. No Apple artwork or source code is included.</p>
+      <button value="default">OK</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

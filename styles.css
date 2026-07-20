@@ -1,0 +1,238 @@
+:root {
+  --ink: #111;
+  --paper: #fff;
+  --desktop: #c9c9c9;
+  --panel: #f7f7f7;
+  --shadow: #777;
+  --ui-font: "Courier New", Courier, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--desktop); color: var(--ink); }
+body {
+  font-family: var(--ui-font);
+  image-rendering: pixelated;
+  overflow: hidden;
+  user-select: none;
+}
+button, textarea { font: inherit; color: inherit; }
+button { border: 0; background: transparent; }
+
+.mac-screen {
+  height: 100vh;
+  min-height: 480px;
+  display: grid;
+  grid-template-rows: 30px minmax(0, 1fr) 76px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0,0,0,.16) 1px, transparent 1.1px) 0 0 / 4px 4px,
+    var(--desktop);
+  border: 2px solid var(--ink);
+}
+
+.menu-bar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  padding: 0 7px;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.menu-wrap { position: relative; }
+.menu-trigger {
+  height: 28px;
+  padding: 0 9px;
+  cursor: default;
+  font-weight: 700;
+}
+.menu-wrap.open > .menu-trigger,
+.menu-trigger:hover { background: var(--ink); color: var(--paper); }
+.apple-menu .menu-trigger { font-size: 14px; padding-inline: 10px; }
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 27px;
+  left: 0;
+  min-width: 225px;
+  padding: 4px 0;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.menu-wrap.open .menu-dropdown { display: block; }
+.menu-dropdown button {
+  width: 100%;
+  min-height: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 12px 3px 20px;
+  text-align: left;
+  cursor: default;
+}
+.menu-dropdown button:hover,
+.menu-dropdown button.checked { background: var(--ink); color: var(--paper); }
+.menu-dropdown button.checked::before { content: "✓"; position: absolute; left: 6px; }
+.menu-dropdown kbd { margin-left: 25px; font: inherit; }
+.menu-separator { display: block; height: 2px; margin: 4px 1px; background: var(--ink); }
+
+.workspace {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 9px;
+  padding: 9px;
+}
+.tool-column { min-height: 0; display: flex; flex-direction: column; gap: 13px; }
+.classic-panel {
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  box-shadow: inset 1px 1px 0 #fff, 2px 2px 0 var(--shadow);
+}
+.tool-palette { display: grid; grid-template-columns: repeat(2, 1fr); padding: 3px; }
+.tool-button {
+  aspect-ratio: 1.1;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.tool-button:hover { outline: 1px dotted var(--ink); outline-offset: -3px; }
+.tool-button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tool-button svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square; stroke-linejoin: miter; }
+.tool-button svg .fill-shape { fill: currentColor; }
+
+.stroke-palette { padding: 6px 7px; display: grid; gap: 3px; }
+.stroke-choice { height: 24px; padding: 2px; display: grid; place-items: center; cursor: pointer; }
+.stroke-choice span { display: block; width: 80%; background: var(--ink); }
+.stroke-choice.active::before { content: "✓"; position: absolute; transform: translateX(-27px); font-weight: 700; }
+.stroke-choice:hover { outline: 1px dotted var(--ink); }
+
+.document-window {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 27px minmax(0, 1fr) 23px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+.window-titlebar {
+  display: grid;
+  grid-template-columns: 20px 1fr auto 1fr 20px;
+  align-items: center;
+  gap: 7px;
+  height: 27px;
+  padding: 3px 5px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+}
+.window-titlebar strong { font-size: 14px; white-space: nowrap; }
+.close-box, .zoom-box { width: 17px; height: 17px; border: 2px solid var(--ink); background: var(--paper); }
+.zoom-box { cursor: pointer; }
+.zoom-box::after { content: ""; display: block; width: 7px; height: 7px; margin: 2px; border: 1px solid var(--ink); }
+.title-lines { height: 16px; background: repeating-linear-gradient(to bottom, transparent 0 2px, var(--ink) 2px 3px); }
+
+.canvas-viewport {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  background:
+    linear-gradient(45deg, #bdbdbd 25%, transparent 25%) 0 0 / 4px 4px,
+    linear-gradient(45deg, transparent 75%, #bdbdbd 75%) 0 0 / 4px 4px,
+    #d8d8d8;
+  overscroll-behavior: contain;
+  scrollbar-color: #111 #fff;
+}
+.canvas-stage {
+  position: relative;
+  width: 576px;
+  height: 720px;
+  background: white;
+  transform-origin: top left;
+}
+#paint-canvas, #overlay-canvas {
+  position: absolute;
+  inset: 0;
+  width: 576px;
+  height: 720px;
+  image-rendering: pixelated;
+}
+#paint-canvas { background: white; }
+#overlay-canvas { touch-action: none; cursor: crosshair; }
+.canvas-stage.fatbits #paint-canvas {
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,.16) 1px, transparent 1px);
+  background-size: 1px 1px;
+}
+.status-bar {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 0 8px;
+  border-top: 2px solid var(--ink);
+  font-size: 12px;
+  background: var(--paper);
+}
+
+.pattern-tray {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 10px;
+  padding: 6px 9px 9px 107px;
+  min-width: 0;
+}
+.current-pattern { display: grid; place-items: center; padding: 5px; }
+.current-pattern canvas { border: 1px solid var(--ink); image-rendering: pixelated; }
+.patterns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 36px;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 5px;
+}
+.pattern-button { width: 34px; height: 48px; padding: 2px; border: 2px solid transparent; cursor: pointer; }
+.pattern-button canvas { width: 28px; height: 40px; border: 1px solid var(--ink); image-rendering: pixelated; }
+.pattern-button.active { border-color: var(--ink); background: var(--paper); }
+
+.classic-dialog {
+  width: min(430px, calc(100vw - 30px));
+  padding: 18px;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 7px 7px 0 rgba(0,0,0,.5);
+  background: var(--paper);
+}
+.classic-dialog::backdrop { background: rgba(0,0,0,.28); }
+.classic-dialog h2 { margin: 0 0 14px; font-size: 18px; }
+.classic-dialog label { display: block; margin-bottom: 5px; }
+.classic-dialog textarea { width: 100%; resize: vertical; min-height: 90px; border: 2px solid var(--ink); padding: 6px; user-select: text; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+.classic-dialog button { min-width: 76px; padding: 5px 12px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); background: var(--paper); cursor: pointer; }
+.classic-dialog button:active { transform: translate(2px,2px); box-shadow: none; }
+.about-dialog form { text-align: center; }
+.about-icon { width: 72px; height: 72px; margin: 0 auto 12px; display: grid; place-items: center; border: 3px solid var(--ink); font-size: 28px; font-weight: 700; background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 50% / 8px 8px; color: white; text-shadow: 2px 2px #111, -2px -2px #111; }
+.about-dialog .small { font-size: 11px; }
+
+@media (max-width: 760px) {
+  body { overflow: auto; }
+  .mac-screen { min-height: 760px; height: 100dvh; grid-template-rows: 30px minmax(0, 1fr) 70px; }
+  .menu-bar { overflow-x: auto; padding-inline: 2px; }
+  .menu-trigger { padding-inline: 7px; }
+  .workspace { grid-template-columns: 58px minmax(0,1fr); gap: 6px; padding: 6px; }
+  .tool-button svg { width: 20px; height: 20px; }
+  .stroke-palette { padding-inline: 3px; }
+  .stroke-choice.active::before { transform: translateX(-17px); }
+  .pattern-tray { padding-left: 70px; grid-template-columns: 52px minmax(0,1fr); gap: 5px; }
+  .patterns { grid-auto-columns: 32px; }
+  .pattern-button { width: 30px; }
+}
